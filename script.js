@@ -18,7 +18,8 @@ COST_RATES.redundancy = COST_RATES.maxPerMinute - BASE_COST_PER_MINUTE;
 // Fixed monthly costs
 const FIXED_COSTS = {
     phoneNumber: 1.15,        // Phone number cost
-    s3Storage: 0.12           // S3 storage (approximate for 10k min)
+    s3Storage: 0.12,          // S3 storage (approximate for 10k min)
+    analyticsIntegration: 20.00  // Analytics integration for AI voice
 };
 
 // Conversion rate: website visits to calls
@@ -33,7 +34,8 @@ const CHAT_COST_RATES = {
 
 // Chat fixed costs
 const CHAT_FIXED_COSTS = {
-    pinecone: 50.00          // Pinecone vector DB for conversation memory/context
+    pinecone: 50.00,         // Pinecone vector DB for conversation memory/context
+    analyticsIntegration: 20.00  // Analytics integration for AI chat
 };
 
 // DOM elements
@@ -234,6 +236,14 @@ function calculateCallCosts(calls, minutes) {
         value: s3Cost
     });
     
+    // Analytics Integration
+    fixedTotal += FIXED_COSTS.analyticsIntegration;
+    fixedBreakdown.push({
+        name: 'Analytics Integration',
+        details: 'Monthly subscription for AI voice analytics',
+        value: FIXED_COSTS.analyticsIntegration
+    });
+    
     // Calculate totals
     const totalMonthly = perMinuteTotal + fixedTotal;
     const costPerMinute = minutes > 0 ? totalMonthly / minutes : 0;
@@ -273,9 +283,13 @@ function calculateChatCosts(chatMessages) {
         name: 'Vector DB (Pinecone)',
         details: 'For conversation memory and context retrieval',
         value: CHAT_FIXED_COSTS.pinecone
+    }, {
+        name: 'Analytics Integration',
+        details: 'Monthly subscription for AI chat analytics',
+        value: CHAT_FIXED_COSTS.analyticsIntegration
     }];
     
-    const totalChatCost = llmCost + CHAT_FIXED_COSTS.pinecone;
+    const totalChatCost = llmCost + CHAT_FIXED_COSTS.pinecone + CHAT_FIXED_COSTS.analyticsIntegration;
     const costPerMessage = chatMessages > 0 ? totalChatCost / chatMessages : 0;
     
     // Display chat results
