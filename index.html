@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avoxify AI Hotline - Pricing Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">Avoxify AI Monthly Cost Breakdown</h1>
+            <p class="subtitle">Intelligent Call Processing & Data Analysis</p>
+        </header>
+
+        <main class="calculator-section">
+            <div class="calculator-card">
+                <h2 class="card-title">Pricing Calculator</h2>
+                <p class="card-description">Enter your monthly website visits or number of calls to estimate your AI hotline costs</p>
+                
+                <div class="input-group">
+                    <label for="websiteVisits" class="input-label">Monthly Website Visits (Optional)</label>
+                    <div class="input-wrapper">
+                        <input 
+                            type="number" 
+                            id="websiteVisits" 
+                            class="input-field"
+                            placeholder="e.g., 10000"
+                            min="0"
+                            step="100"
+                        >
+                        <span class="input-suffix">visits</span>
+                    </div>
+                    <p class="input-hint">We'll convert this to monthly calls (5% conversion rate)</p>
+                </div>
+
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="monthlyCallsInput" class="input-label">Number of Calls per Month</label>
+                    <div class="input-wrapper">
+                        <input 
+                            type="number" 
+                            id="monthlyCallsInput" 
+                            class="input-field"
+                            placeholder="e.g., 500"
+                            min="0"
+                            step="1"
+                        >
+                        <span class="input-suffix">calls</span>
+                    </div>
+                    <p class="input-hint">Enter the number of calls directly</p>
+                </div>
+
+                <div class="input-group">
+                    <label for="avgCallLength" class="input-label">Average Call Length</label>
+                    <div class="input-wrapper">
+                        <input 
+                            type="number" 
+                            id="avgCallLength" 
+                            class="input-field"
+                            placeholder="e.g., 3"
+                            min="0.1"
+                            step="0.1"
+                            value="3"
+                        >
+                        <span class="input-suffix">minutes</span>
+                    </div>
+                    <p class="input-hint">Average duration per call</p>
+                </div>
+
+                <div class="conversion-info">
+                    <div class="conversion-item">
+                        <span class="conversion-label">Estimated Monthly Calls:</span>
+                        <span class="conversion-value" id="monthlyCalls">0</span>
+                    </div>
+                    <div class="conversion-item">
+                        <span class="conversion-label">Total Call Minutes:</span>
+                        <span class="conversion-value" id="callMinutes">0</span>
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <h3 class="section-subtitle">AI Chat (Optional)</h3>
+                <p class="section-description">Calculate costs for AI chat separately</p>
+
+                <div class="input-group">
+                    <label for="chatMessages" class="input-label">AI Chat Messages per Month</label>
+                    <div class="input-wrapper">
+                        <input 
+                            type="number" 
+                            id="chatMessages" 
+                            class="input-field"
+                            placeholder="e.g., 10000"
+                            min="0"
+                            step="100"
+                        >
+                        <span class="input-suffix">messages</span>
+                    </div>
+                    <p class="input-hint">Number of AI chat messages/conversations per month</p>
+                </div>
+
+                <button class="calculate-btn" id="calculateBtn">Calculate Costs</button>
+            </div>
+
+            <div class="results-wrapper">
+                <div class="results-section" id="resultsSection" style="display: none;">
+                    <div class="results-card">
+                        <h2 class="results-title">Voice AI Monthly Cost</h2>
+                        
+                        <div class="total-cost">
+                            <span class="total-label">Total Monthly Cost</span>
+                            <span class="total-value" id="totalCost">$0.00</span>
+                        </div>
+
+                        <div class="breakdown">
+                            <h3 class="breakdown-title">Per-Minute Costs</h3>
+                            <div class="breakdown-list" id="perMinuteCosts"></div>
+
+                            <h3 class="breakdown-title">Fixed Monthly Costs</h3>
+                            <div class="breakdown-list" id="fixedCosts"></div>
+                        </div>
+
+                        <div class="cost-summary">
+                            <div class="summary-item">
+                                <span class="summary-label">Cost per Minute:</span>
+                                <span class="summary-value" id="costPerMinute">$0.00</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Cost per Call:</span>
+                                <span class="summary-value" id="costPerCall">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-section" id="chatResultsSection" style="display: none;">
+                    <div class="results-card chat-results-card">
+                        <h2 class="results-title">AI Chat Cost Breakdown</h2>
+                        
+                        <div class="total-cost chat-total-cost">
+                            <span class="total-label">Total Monthly Cost</span>
+                            <span class="total-value" id="chatTotalCost">$0.00</span>
+                        </div>
+
+                       
+
+                        <div class="breakdown">
+                            <h3 class="breakdown-title">LLM Processing Costs</h3>
+                            <div class="breakdown-list" id="chatCosts"></div>
+
+                            <h3 class="breakdown-title">Fixed Monthly Costs</h3>
+                            <div class="breakdown-list" id="chatFixedCosts"></div>
+                        </div>
+
+                        <div class="cost-summary">
+                            <div class="summary-item">
+                                <span class="summary-label">Cost per Message:</span>
+                                <span class="summary-value" id="costPerMessage">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+       
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
