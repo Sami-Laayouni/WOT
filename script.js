@@ -34,8 +34,8 @@ const CHAT_COST_RATES = {
 
 // Chat fixed costs
 const CHAT_FIXED_COSTS = {
-    pinecone: 50.00,         // Pinecone vector DB for conversation memory/context
-    analyticsIntegration: 20.00  // Analytics integration for AI chat
+    pinecone: 10.00,         // Pinecone vector DB for conversation memory/context
+    analyticsIntegration: 10.00  // Analytics integration for AI chat
 };
 
 // DOM elements
